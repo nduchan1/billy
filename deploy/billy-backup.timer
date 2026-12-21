@@ -1,0 +1,10 @@
+[Unit]
+Description=Billy - nightly database backup
+
+[Timer]
+# midday: outside the usual op hours
+OnCalendar=*-*-* 12:17:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

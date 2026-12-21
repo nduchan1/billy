@@ -1,0 +1,22 @@
+[Unit]
+Description=Billy - deploy new commits on main (auto-deploy)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+# Root, and no sandboxing: a deploy installs units, restarts Billy and runs the tests as the billy user.
+# The script waits for a quiet moment and never deploys the same commit twice (see autodeploy.sh).
+ExecStart=/bin/bash /opt/billy/bin/autodeploy.sh
+# a deploy normally takes a minute or two (the tests, then waiting for Billy to log in, maybe a rollback)
+TimeoutStartSec=30min
+# Stopping it (systemctl stop, that timeout, a shutdown) sends SIGTERM to the script only, not to everything it
+# runs: a deploy that is on then puts the previous version back (a minute or two) and is recorded before the rest
+# is killed.
+KillMode=mixed
+TimeoutStopSec=5min
+Nice=10
+# The timer starts this every minute: systemd's own "Starting/Finished" lines for it (info) stay out of the
+# journal, while the script's own lines (one per change) are logged at notice and show.
+SyslogLevel=notice
+LogLevelMax=notice

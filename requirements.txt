@@ -1,0 +1,3 @@
+discord.py~=2.7
+tzdata
+anthropic>=2.17,<3

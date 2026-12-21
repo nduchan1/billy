@@ -1,0 +1,14 @@
+[Unit]
+Description=Billy - nightly database backup
+
+[Service]
+Type=oneshot
+User=billy
+Group=billy
+ExecStart=/bin/sh /opt/billy/bin/backup.sh
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/opt/billy/data /opt/billy/backups

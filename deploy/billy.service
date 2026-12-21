@@ -1,0 +1,43 @@
+[Unit]
+Description=Billy - Travian Discord bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+# Billy tells systemd when it's up (READY=1) and keeps pinging the watchdog from its event loop:
+# if the loop ever freezes, the pings stop and systemd restarts it.
+Type=notify
+NotifyAccess=main
+WatchdogSec=60
+TimeoutStartSec=90
+User=billy
+Group=billy
+WorkingDirectory=/opt/billy/app
+EnvironmentFile=/opt/billy/.env
+Environment=BILLY_DB=/opt/billy/data/billy.db
+# Log times in server time (London), like everything else
+Environment=TZ=Europe/London
+ExecStart=/opt/billy/venv/bin/python -m billy
+Restart=always
+RestartSec=5
+# Hardening
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+LockPersonality=true
+CapabilityBoundingSet=
+ReadWritePaths=/opt/billy/data
+
+[Install]
+WantedBy=multi-user.target

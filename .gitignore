@@ -1,0 +1,12 @@
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.db
+*.sqlite3
+
+# local copies of server database backups (deploy.sh / fetch-backup.sh)
+backups/
+VERSION
